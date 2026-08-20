@@ -17,21 +17,23 @@ test.only('First Playwright Test',async ({browser})=>
     const password = page.locator("[formcontrolname='userPassword']");
     const confirmPassword = page.locator("#confirmPassword");
     const over18 = page.locator("input[type='checkbox']");
-    const register = page.locator("#login");
+    const login = page.locator("#login");
 
     await firstName.type("rahulshetty");
     await lastName.type("academy");
-    await userEmail.type("rahulshettyacademyone@example.com");
+    await userEmail.type("rahulshettyacademyzon@example.com");
     await userPhone.type("1234567890");
     await occupation.selectOption("Student");
     await gender.click({ selector: "[type='radio'][value='Female']" });
     await password.type("Learning@830$3mK2");
     await confirmPassword.type("Learning@830$3mK2");
     await over18.check();
-    await register.click();
+    await login.click();
 
     await page.locator(".btn.btn-primary").click();
-
+    await userEmail.type("rahulshettyacademyzon@example.com");
+    await password.type("Learning@830$3mK2");
+    await login.click();
     // console.log(await page.locator("[style*='block']").textContent());
     // await expect(page.locator("[style*='block']")).toContainText('Incorrect');
     // await userName.fill("");
@@ -39,8 +41,8 @@ test.only('First Playwright Test',async ({browser})=>
     // await password.fill("Learning@830$3mK2");
     // await signIn.click();
 
-    // const cardTitles = page.locator(".card-body a");
-    // console.log(await cardTitles.first().textContent());
+    const cardTitles = page.locator(".card-body b");
+    console.log(await cardTitles.first().textContent());
     // console.log(await cardTitles.nth(1).textContent());
     // const allTitles = await cardTitles.allTextContents();
     // console.log(allTitles);
